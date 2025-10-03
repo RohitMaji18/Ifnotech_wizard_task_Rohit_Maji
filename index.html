@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>InfoTech</title>
+    <meta
+      name="description"
+      content="ATS-optimized resume writing services with proven results."
+    />
+    <style>
+      :root {
+        /* Brand palette: keep to 5 total colors */
+        --brand: #ff2d55; /* Primary vivid red/pink */
+        --accent: #00b894; /* Teal accent (ratings) */
+        --star: #f5a623; /* Star yellow */
+        --ink: #111111; /* Primary text */
+        --muted: #6b7280; /* Secondary text */
+        --bg: #ffffff; /* Page background */
+        --panel: #f3f4f6; /* Subtle panels */
+        --shadow: 0 10px 20px rgba(16, 24, 40, 0.08),
+          0 2px 6px rgba(16, 24, 40, 0.06);
+
+        --radius-lg: 24px;
+        --radius-md: 16px;
+        --radius-sm: 999px;
+
+        /* Fluid type scales */
+        --fs-hero: clamp(2.2rem, 1.7rem + 2.2vw, 4.2rem);
+        --fs-h2: clamp(1.375rem, 1.1rem + 0.9vw, 2rem);
+        --fs-h3: clamp(1rem, 0.9rem + 0.4vw, 1.25rem);
+        --fs-body: clamp(0.95rem, 0.9rem + 0.25vw, 1.05rem);
+
+        --container: 1200px;
+        --gutter: 24px;
+        --nav-h: 84px;
+      }
+
+      /* css reset */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto,
+          Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+        color: var(--ink);
+        background: var(--bg);
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+        height: auto;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      button {
+        font: inherit;
+      }
+
+      .container {
+        width: min(100% - var(--gutter) * 2, var(--container));
+        margin-inline: auto;
+      }
+
+      /* header */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: #fff;
+        box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
+      }
+      .nav {
+        height: var(--nav-h);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 220px;
+      }
+      .brand-mark {
+        width: 42px;
+        height: 42px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        background: #ffe3e9;
+        box-shadow: inset 0 0 0 3px var(--brand);
+      }
+      .brand .text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.1;
+      }
+      .brand .name {
+        font-weight: 700;
+        letter-spacing: 0.2px;
+      }
+      .brand .tag {
+        font-size: 0.85rem;
+        color: #555;
+      }
+
+      /* Mobile menu (checkbox hack, no JS) */
+      #menu-toggle {
+        display: none;
+      }
+      .links {
+        display: flex;
+        align-items: center;
+        gap: 36px;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+      .links a {
+        color: #222;
+        opacity: 0.9;
+      }
+      .links a:hover {
+        color: var(--brand);
+      }
+
+      .cta {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 48px;
+        padding: 0 24px;
+        background: var(--brand);
+        color: #fff;
+        border-radius: 999px;
+        box-shadow: 0 10px 20px rgba(255, 45, 85, 0.25),
+          0 2px 6px rgba(255, 45, 85, 0.25);
+        font-weight: 700;
+      }
+      .cta:focus-visible {
+        outline: 3px solid #ffd1da;
+        outline-offset: 2px;
+      }
+
+      .hamburger {
+        display: none;
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        border: 1px solid #e5e7eb;
+        align-items: center;
+        justify-content: center;
+        background: #fff;
+      }
+      .hamburger .bars {
+        width: 22px;
+        height: 2px;
+        background: #111;
+        position: relative;
+      }
+      .hamburger .bars::before,
+      .hamburger .bars::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        background: #111;
+        transform-origin: left center;
+      }
+      .hamburger .bars::before {
+        top: -7px;
+      }
+      .hamburger .bars::after {
+        top: 7px;
+      }
+
+      /* Responsive nav */
+      @media (max-width: 960px) {
+        .links {
+          display: none;
+          position: absolute;
+          left: 0;
+          right: 0;
+          top: var(--nav-h);
+          background: #fff;
+          padding: 16px 24px;
+          box-shadow: var(--shadow);
+        }
+        .links li {
+          padding: 10px 0;
+          border-bottom: 1px solid #eee;
+        }
+        .links li:last-child {
+          border-bottom: 0;
+        }
+        .hamburger {
+          display: inline-flex;
+        }
+        #menu-toggle:checked ~ .links {
+          display: block;
+        }
+        .nav .cta {
+          display: none;
+        }
+      }
+
+      /* hero section */
+      .hero {
+        background: radial-gradient(
+            1200px 600px at 75% 40%,
+            rgba(255, 187, 200, 0.35) 0%,
+            rgba(255, 187, 200, 0) 60%
+          ),
+          linear-gradient(0deg, #ffd6de, #ffd6de);
+        /* padding: clamp(28px, 2vw, 48px) 0 72px; */
+        padding: clamp(48px, 4vw, 80px) 0 72px;
+        position: relative;
+        overflow: hidden; /* rings bahar na nikle */
+        background-color: #ffe6eb; /* rings ke saath match kare */
+        display: flex;
+        justify-content: center;
+        align-items: flex-end; /* image neeche line touch kare */
+        min-height: 600px; /* thoda space for face + jeans */
+        padding-top: 80px; /* header overlap na ho */
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: url("assets/rings.png") no-repeat center;
+        background-size: cover; /* rings andar rahenge */
+        z-index: 0;
+      }
+
+      .hero .person {
+        position: relative;
+        z-index: 1;
+        max-width: 100%;
+        height: auto;
+        object-fit: contain; /* poori image visible */
+        object-position: center bottom; /* jeans neeche tak aaye */
+        margin: 0 auto; /* center align */
+      }
+      .hero-grid {
+        display: grid;
+        gap: clamp(28px, 2.8vw, 48px);
+        grid-template-columns: 1.15fr 1fr;
+        align-items: center;
+      }
+      @media (max-width: 1024px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .eyebrow {
+        display: inline-block;
+        background: #ffdfe6;
+        color: #a11a33;
+        font-weight: 600;
+        letter-spacing: 0.15px;
+        padding: 6px 12px;
+        border-radius: 10px;
+        margin-bottom: 10px;
+      }
+
+      .hero h1 {
+        font-size: var(--fs-hero);
+        line-height: 1.05;
+        letter-spacing: -0.5px;
+        margin: 6px 0 18px;
+      }
+      .accent {
+        color: var(--brand);
+        position: relative;
+        white-space: nowrap;
+      }
+      /* Curved underline simulated with SVG mask */
+      .accent::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -6px;
+        height: 10px;
+        background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="600" height="20" viewBox="0 0 600 20"><path d="M5,15 C180,5 420,25 595,10" fill="none" stroke="%23ff2d55" stroke-width="6" stroke-linecap="round"/></svg>')
+          center/100% 100% no-repeat;
+      }
+
+      .lede {
+        color: var(--muted);
+        max-width: 52ch;
+        margin: 20px 0 28px;
+        font-size: var(--fs-body);
+      }
+
+      .hero-actions {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 50px;
+        padding: 0 22px;
+        border-radius: 999px;
+        font-weight: 700;
+        transition: transform 0.06s ease, box-shadow 0.2s ease,
+          background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      }
+      .btn:active {
+        transform: translateY(1px);
+      }
+      .btn-outline {
+        background: #fff;
+        color: var(--brand);
+        border: 2px solid #ffd1da;
+        box-shadow: var(--shadow);
+      }
+      .btn-solid {
+        background: var(--brand);
+        color: #fff;
+        box-shadow: 0 12px 24px rgba(255, 45, 85, 0.25);
+      }
+
+      /* Visual side */
+      .hero-visual {
+        position: relative;
+        min-height: 520px;
+      }
+      .rings {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+      .rings::before,
+      .rings::after {
+        content: "";
+        position: absolute;
+        inset: auto;
+        right: 6%;
+        top: 12%;
+        width: 520px;
+        height: 520px;
+        border-radius: 50%;
+        border: 28px solid rgba(255, 140, 160, 0.2);
+        transform: translateZ(0);
+      }
+      .rings::after {
+        width: 640px;
+        height: 640px;
+        right: -2%;
+        top: 2%;
+        border-width: 18px;
+        border-color: rgba(255, 140, 160, 0.18);
+      }
+
+      .person {
+        position: absolute;
+        right: 6%;
+        bottom: 0;
+        width: min(460px, 42vw);
+        aspect-ratio: 3/4;
+        /* border-radius: 12px; */
+        overflow: visible;
+        /* box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15); */
+        z-index: 1;
+      }
+      .person img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: right center; /* crop to show subject */
+      }
+
+      /* Rating badge */
+      .rating {
+        position: absolute;
+        left: -4%;
+        bottom: 34%;
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        padding: 18px 22px;
+        min-width: 320px;
+        z-index: 2;
+      }
+      .rating .score {
+        font-size: clamp(1.8rem, 1.4rem + 1vw, 2.4rem);
+        color: var(--accent);
+        font-weight: 800;
+        letter-spacing: -0.3px;
+      }
+      .stars {
+        display: flex;
+        gap: 4px;
+        transform: translateY(2px);
+      }
+      .stars svg {
+        width: 18px;
+        height: 18px;
+        fill: var(--star);
+      }
+      .rating .label {
+        font-weight: 700;
+        color: #1f2937;
+      }
+
+      /* Stat badge */
+      .stat {
+        position: absolute;
+        right: -2%;
+        bottom: 2%;
+        background: #fff;
+        border-radius: 16px;
+        box-shadow: var(--shadow);
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 16px 18px;
+        min-width: 260px;
+        z-index: 2;
+      }
+      .stat .icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+        background: #ffe3e9;
+        color: var(--brand);
+      }
+      .stat .kpi {
+        font-size: 1.25rem;
+        font-weight: 800;
+      }
+      .stat .sub {
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+
+      @media (max-width: 1024px) {
+        .hero {
+          padding-bottom: 40px;
+        }
+        .hero-visual {
+          min-height: 480px;
+        }
+        .rating {
+          left: 0;
+          bottom: 40%;
+        }
+        .stat {
+          right: 0;
+        }
+      }
+      @media (max-width: 640px) {
+        .rings {
+          display: none;
+        }
+        .person {
+          position: relative;
+          right: auto;
+          margin-inline: auto;
+        }
+        .rating {
+          position: relative;
+          left: auto;
+          bottom: auto;
+          margin: 14px auto 0;
+          width: min(100%, 480px);
+        }
+        .stat {
+          position: relative;
+          right: auto;
+          bottom: auto;
+          margin: 14px auto 0;
+          width: min(100%, 420px);
+        }
+      }
+
+      /* after the hero_section */
+      .features {
+        padding: 80px 0 96px;
+        background: #fff;
+      }
+      .pill {
+        display: inline-block;
+        background: #ffe5ea;
+        color: #a11a33;
+        padding: 8px 14px;
+        border-radius: 10px;
+        font-weight: 700;
+        letter-spacing: 0.2px;
+      }
+      .features h2 {
+        text-align: center;
+        font-size: var(--fs-h2);
+        margin: 12px 0 32px;
+        letter-spacing: -0.2px;
+      }
+      .cards {
+        display: grid;
+        gap: 28px;
+        grid-template-columns: repeat(4, 1fr);
+      }
+      @media (max-width: 1100px) {
+        .cards {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 620px) {
+        .cards {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .card {
+        background: #fff;
+        border-radius: 22px;
+        box-shadow: var(--shadow);
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .card .illus {
+        width: 92px;
+        height: 92px;
+        border-radius: 18px;
+        background: #fff0f3;
+        display: grid;
+        place-items: center;
+        color: var(--brand);
+        box-shadow: inset 0 0 0 1px #ffe1e8;
+      }
+      .card h3 {
+        font-size: var(--fs-h3);
+        margin: 2px 0;
+        letter-spacing: -0.1px;
+      }
+      .card p {
+        color: var(--muted);
+        margin: 0;
+      }
+
+      /* Footer (tiny) */
+      .site-footer {
+        padding: 40px 0;
+        color: #6b7280;
+        text-align: center;
+        font-size: 0.95rem;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ========================= Header ========================= -->
+    <header class="site-header" role="banner">
+      <div class="container nav" aria-label="Primary">
+        <a href="#" class="brand" aria-label="Company home">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="text">
+            <span class="name">COMPANY</span>
+            <span class="tag">business tagline</span>
+          </span>
+        </a>
+
+        <!-- Mobile toggle (no JS)  -->
+        <label class="hamburger" for="menu-toggle" aria-label="Open menu">
+          <span class="bars"></span>
+        </label>
+        <input type="checkbox" id="menu-toggle" aria-hidden="true" />
+
+        <ul
+          class="links"
+          id="primary-navigation"
+          role="navigation"
+          aria-label="Main"
+        >
+          <li><a href="#">Home</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Our Services</a></li>
+          <li><a href="#">Pricing</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+
+        <a href="#" class="cta">Get A Quote</a>
+      </div>
+    </header>
+
+    <!-- ========================= Hero ========================= -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1>
+            Your Resume <span class="accent">Deserves A Yes</span> Let’s<br />
+
+            Make It Happen
+          </h1>
+          <p class="lede">
+            If your resume isn’t getting responses, it’s time for an upgrade.
+            Get an ATS‑optimized resume crafted by HR experts to help you land
+            more interviews. Our resumes are designed to get your foot in the
+            door and place your name at the top of the shortlist.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-outline" href="#">Resume Packages</a>
+            <a class="btn btn-solid" href="#">Contact Us</a>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="rings"></div>
+
+          <!-- Main subject image: must use the provided Source URL -->
+          <figure class="person">
+            <img
+              src="ut.png"
+              alt="Smiling student holding notebook and phone"
+            />
+          </figure>
+
+          <!-- Rating badge -->
+          <div class="rating" role="note" aria-label="Instructor rating 4.9">
+            <div class="score">4.9</div>
+            <div>
+              <div class="stars" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.46 4.73L5.82 21z"
+                  />
+                </svg>
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.46 4.73L5.82 21z"
+                  />
+                </svg>
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.46 4.73L5.82 21z"
+                  />
+                </svg>
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.46 4.73L5.82 21z"
+                  />
+                </svg>
+                <svg viewBox="0 0 24 24">
+                  <path
+                    d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.62L12 2 9.19 8.62 2 9.24l5.46 4.73L5.82 21z"
+                  />
+                </svg>
+              </div>
+              <div class="label">Instructor Rating</div>
+            </div>
+          </div>
+
+          <!-- KPI badge -->
+          <div class="stat">
+            <div class="icon" aria-hidden="true">
+              <!-- Simple cap icon -->
+              <svg
+                width="28"
+                height="28"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12 3 1 9l11 6 9-4.91V17h2V9L12 3zm0 9.72L4.26 9 12 4.28 19.74 9 12 12.72zM6 13.5v3.75C6 19.55 8.46 21 12 21s6-1.45 6-3.75V13.5l-6 3.27-6-3.27z"
+                />
+              </svg>
+            </div>
+            <div>
+              <div class="kpi">260+</div>
+              <div class="sub">Online Resume Created</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= What You Get ========================= -->
+    <section class="features" aria-labelledby="features-title">
+      <div class="container">
+        <div style="text-align: center">
+          <span class="pill">What You Get</span>
+          <h2 id="features-title">
+            You’re Not Just Another Applicant And Your Resume Shouldn’t Look
+            Like One
+          </h2>
+        </div>
+
+        <div class="cards" role="list">
+          <article class="card" role="listitem">
+            <div class="illus" aria-hidden="true">
+              <!-- decorative illustration substitute -->
+              <svg
+                width="44"
+                height="44"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path d="M3 5h18v2H3zm0 6h18v2H3zm0 6h12v2H3z" />
+              </svg>
+            </div>
+            <h3>A Resume That Passes ATS Filters</h3>
+            <p>
+              Get a professionally written, keyword‑optimized resume that lands
+              in recruiter inboxes— not rejection piles.
+            </p>
+          </article>
+
+          <article class="card" role="listitem">
+            <div class="illus" aria-hidden="true">
+              <svg
+                width="44"
+                height="44"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path d="M2 3h20v6H2zM4 11h16v10H4z" />
+              </svg>
+            </div>
+            <h3>A Cover Letter That Gets Read</h3>
+            <p>
+              Stand out with a cover letter that speaks directly to the role and
+              reflects your strengths.
+            </p>
+          </article>
+
+          <article class="card" role="listitem">
+            <div class="illus" aria-hidden="true">
+              <svg
+                width="44"
+                height="44"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path d="M7 2h10v20H7zM9 4h6v12H9zM4 8h2v8H4zM18 8h2v8h-2z" />
+              </svg>
+            </div>
+            <h3>A LinkedIn Profile That Works For You</h3>
+            <p>
+              Attract the right eyes, start conversations, and show up in
+              recruiter searches.
+            </p>
+          </article>
+
+          <article class="card" role="listitem">
+            <div class="illus" aria-hidden="true">
+              <svg
+                width="44"
+                height="44"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+              >
+                <path
+                  d="M12 12c2.2 0 4-1.8 4-4S14.2 4 12 4 8 5.8 8 8s1.8 4 4 4zm0 2c-3.3 0-10 1.7-10 5v1h20v-1c0-3.3-6.7-5-10-5z"
+                />
+              </svg>
+            </div>
+            <h3>Interview Confidence</h3>
+            <p>
+              Interview preparation with real HR professionals so you speak
+              clearly, confidently, and convincingly.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </body>
+</html>
